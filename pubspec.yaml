@@ -17,6 +17,8 @@ dependencies:
   firebase_core: ^3.10.1
   firebase_database: ^11.1.8
   cupertino_icons: ^1.0.8
+  geolocator: ^14.2.0
+  web: ^1.1.2
 
 dev_dependencies:
   flutter_test:

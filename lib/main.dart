@@ -1,10 +1,12 @@
+import 'dart:js_interop';
+import 'dart:typed_data';
+import 'package:web/web.dart' as web;
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 // ignore: avoid_web_libraries_in_flutter
-import 'package:flutter/foundation.dart' show kIsWeb;
 // // import 'dart:html' as html; // Désactivé pour Android
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:excel/excel.dart' as excel_pkg;
@@ -280,7 +282,7 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
                   subtitle: Text(video.description, style: const TextStyle(fontSize: 12)),
                   trailing: const Icon(Icons.play_circle_fill, color: Colors.redAccent, size: 30),
                   onTap: () {
-                    html.window.open(video.url, '_blank');
+                    web.window.open(video.url, '_blank');
                   },
                 );
               },
@@ -417,12 +419,11 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
 </html>
 ''';
 
-    final blob = html.Blob([htmlContent], 'text/html');
-    final url = html.Url.createObjectUrlFromBlob(blob);
-    final anchor = html.AnchorElement(href: url)
-      ..setAttribute("download", "Certificat_Technique_OxyONE_$lang.html")
-      ..click();
-    html.Url.revokeObjectUrl(url);
+    final blob = web.Blob([htmlContent.toJS].toJS, web.BlobPropertyBag(type: 'text/html;charset=utf-8'));
+    final url = web.URL.createObjectURL(blob);
+    final anchor = web.document.createElement('a') as web.HTMLAnchorElement..href = url..download = "Certificat_Technique_OxyONE_$lang.html";
+    anchor.click();
+    web.URL.revokeObjectURL(url);
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -464,15 +465,11 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
 
     final fileBytes = excel.save();
     if (fileBytes != null) {
-      final blob = html.Blob(
-        [fileBytes],
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      );
-      final url = html.Url.createObjectUrlFromBlob(blob);
-      final anchor = html.AnchorElement(href: url)
-        ..setAttribute("download", "OxyONE_Flotte_${DateTime.now().millisecondsSinceEpoch}.xlsx")
-        ..click();
-      html.Url.revokeObjectUrl(url);
+      final blob = web.Blob([Uint8List.fromList(fileBytes).toJS].toJS, web.BlobPropertyBag(type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'));
+      final url = web.URL.createObjectURL(blob);
+      final anchor = web.document.createElement('a') as web.HTMLAnchorElement..href = url..download = "OxyONE_Flotte_${DateTime.now().millisecondsSinceEpoch}.xlsx";
+      anchor.click();
+      web.URL.revokeObjectURL(url);
     }
   }
 
