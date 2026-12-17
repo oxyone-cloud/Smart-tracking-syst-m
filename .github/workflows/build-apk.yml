@@ -1,4 +1,4 @@
-name: Build Debug APK
+﻿name: Build Debug APK
 
 on:
   push:
@@ -21,8 +21,12 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.0'
           channel: 'stable'
+
+      - name: Check Dart and Flutter versions
+        run: |
+          flutter --version
+          dart --version
 
       - name: Install dependencies
         run: flutter pub get
