@@ -1,13 +1,11 @@
-import 'dart:js_interop';
 import 'dart:typed_data';
-import 'package:web/web.dart' as web;
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 // ignore: avoid_web_libraries_in_flutter
-// // import 'dart:html' as html; // Désactivé pour Android
+// // import 'dart:html' as html; // DÃ©sactivÃ© pour Android
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:excel/excel.dart' as excel_pkg;
 import 'package:firebase_core/firebase_core.dart';
@@ -101,14 +99,14 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
 
   final List<DemoVideo> _demoVideos = [
     DemoVideo(
-      title: "OxyONE Labs : Révolutionner le Froid Connecté",
-      description: "Contrôlez, sécurisez et surveillez votre chaîne du froid à distance.",
+      title: "OxyONE Labs : RÃ©volutionner le Froid ConnectÃ©",
+      description: "ContrÃ´lez, sÃ©curisez et surveillez votre chaÃ®ne du froid Ã  distance.",
       url: "https://www.youtube.com/watch?v=tORNQBHefck",
       icon: Icons.ac_unit,
     ),
     DemoVideo(
       title: "Cold service Application",
-      description: "Application premium logistique et traçabilité absolue en temps réel.",
+      description: "Application premium logistique et traÃ§abilitÃ© absolue en temps rÃ©el.",
       url: "https://www.youtube.com/watch?v=n-WfnjMn1aA",
       icon: Icons.local_shipping,
     ),
@@ -146,7 +144,7 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
           final lat = elem['lat'];
           final lon = elem['lon'];
           final tags = elem['tags'] ?? {};
-          final name = tags['name'] ?? (tags['shop'] == 'hypermarket' ? 'Hypermarché' : 'Supermarché');
+          final name = tags['name'] ?? (tags['shop'] == 'hypermarket' ? 'HypermarchÃ©' : 'SupermarchÃ©');
           final isHyper = tags['shop'] == 'hypermarket';
 
           if (lat != null && lon != null) {
@@ -221,12 +219,12 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
               ),
               const SizedBox(height: 12),
               Text(
-                "Pour plus de détails, d'informations ou pour l'activation des fonctionnalités avancées de la chaîne du froid, veuillez contacter :",
+                "Pour plus de dÃ©tails, d'informations ou pour l'activation des fonctionnalitÃ©s avancÃ©es de la chaÃ®ne du froid, veuillez contacter :",
                 style: TextStyle(fontSize: 13, color: Colors.black.withOpacity(0.7)),
               ),
               const SizedBox(height: 12),
               const SelectableText(
-                " Benhamamouch Othman (Alias oxyone)\n Téléphone : +213 782 09 02 81",
+                " Benhamamouch Othman (Alias oxyone)\n TÃ©lÃ©phone : +213 782 09 02 81",
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
@@ -262,7 +260,7 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
             children: [
               Icon(Icons.ondemand_video, color: Colors.redAccent, size: 28),
               SizedBox(width: 10),
-              Text("Vidéos Démo OxyONE", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+              Text("VidÃ©os DÃ©mo OxyONE", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
             ],
           ),
           content: SizedBox(
@@ -282,7 +280,7 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
                   subtitle: Text(video.description, style: const TextStyle(fontSize: 12)),
                   trailing: const Icon(Icons.play_circle_fill, color: Colors.redAccent, size: 30),
                   onTap: () {
-                    web.window.open(video.url, '_blank');
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Lien vidéo : ' + (video.url).toString())));
                   },
                 );
               },
@@ -372,7 +370,7 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
     bool isFr = lang == 'FR';
     String title = isFr ? "Certificat d'Architecture & Validation Technique" : "Architecture & Technical Validation Certificate";
     String subtitle = isFr ? "Application OxyONE - Smart Tracking & Cold Chain Analytics" : "OxyONE Application - Smart Tracking & Cold Chain Analytics";
-    String badge = isFr ? "Document Officiel de Conformité Software" : "Official Software Compliance Document";
+    String badge = isFr ? "Document Officiel de ConformitÃ© Software" : "Official Software Compliance Document";
 
     String htmlContent = '''
 <!DOCTYPE html>
@@ -402,7 +400,7 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
   <tr><td><b>Ecosystem:</b> OxyONE / Cold Service</td><td><b>Date:</b> September 23, 2026</td></tr>
   <tr><td><b>Author:</b> Othman Benhamamouch</td><td><b>Status:</b> <span style="color:green; font-weight:bold;">PASSED / CONFORME</span></td></tr>
 </table>
-<h3>${isFr ? "1. Spécifications & Stack Technologique" : "1. Technical Specifications & Stack"}</h3>
+<h3>${isFr ? "1. SpÃ©cifications & Stack Technologique" : "1. Technical Specifications & Stack"}</h3>
 <table class="data-table">
   <tr><th>Component</th><th>Technology</th><th>Role</th></tr>
   <tr><td>Frontend</td><td>Flutter (Web/Mobile)</td><td>UI & Map Visuals (flutter_map)</td></tr>
@@ -410,24 +408,20 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
   <tr><td>GIS API</td><td>OpenStreetMap / Overpass</td><td>POI Store Mapping</td></tr>
   <tr><td>Hosting</td><td>Firebase Hosting</td><td>Cloud Infrastructure</td></tr>
 </table>
-<h3>${isFr ? "2. Droits de Propriété Intellectuelle" : "2. Intellectual Property Rights"}</h3>
+<h3>${isFr ? "2. Droits de PropriÃ©tÃ© Intellectuelle" : "2. Intellectual Property Rights"}</h3>
 <div class="callout">
-  ${isFr ? "L'application OxyONE et l'ouvrage 'L'Usine du Futur dans le Secteur du Froid' sont protégés par la <b>Convention de Berne</b>." : "OxyONE application and the book 'L'Usine du Futur dans le Secteur du Froid' are protected under the <b>Berne Convention</b>."}
+  ${isFr ? "L'application OxyONE et l'ouvrage 'L'Usine du Futur dans le Secteur du Froid' sont protÃ©gÃ©s par la <b>Convention de Berne</b>." : "OxyONE application and the book 'L'Usine du Futur dans le Secteur du Froid' are protected under the <b>Berne Convention</b>."}
 </div>
 <div class="stamp">SSCI SOLUTION OF COLD - OxyONE Ecosystem Certified</div>
 </body>
 </html>
 ''';
 
-    final blob = web.Blob([htmlContent.toJS].toJS, web.BlobPropertyBag(type: 'text/html;charset=utf-8'));
-    final url = web.URL.createObjectURL(blob);
-    final anchor = web.document.createElement('a') as web.HTMLAnchorElement..href = url..download = "Certificat_Technique_OxyONE_$lang.html";
-    anchor.click();
-    web.URL.revokeObjectURL(url);
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Certificat HTML généré (export navigateur indisponible sur Android).')));
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text("Certificat $lang téléchargé !"),
+        content: Text("Certificat $lang tÃ©lÃ©chargÃ© !"),
         backgroundColor: Colors.indigo,
       ),
     );
@@ -458,18 +452,14 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
         excel_pkg.TextCellValue(truck.name),
         excel_pkg.DoubleCellValue(truck.position.latitude),
         excel_pkg.DoubleCellValue(truck.position.longitude),
-        excel_pkg.TextCellValue(_isSimulating ? "Oui (Actif)" : "Non (GPS Réel)"),
+        excel_pkg.TextCellValue(_isSimulating ? "Oui (Actif)" : "Non (GPS RÃ©el)"),
         excel_pkg.TextCellValue(nowStr),
       ]);
     }
 
     final fileBytes = excel.save();
     if (fileBytes != null) {
-      final blob = web.Blob([Uint8List.fromList(fileBytes).toJS].toJS, web.BlobPropertyBag(type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'));
-      final url = web.URL.createObjectURL(blob);
-      final anchor = web.document.createElement('a') as web.HTMLAnchorElement..href = url..download = "OxyONE_Flotte_${DateTime.now().millisecondsSinceEpoch}.xlsx";
-      anchor.click();
-      web.URL.revokeObjectURL(url);
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Fichier Excel (.xlsx) prêt (export navigateur indisponible sur Android).')));
     }
   }
 
@@ -485,7 +475,7 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(_isSimulating ? "Flotte OxyONE" : "GPS Réel"),
+        title: Text(_isSimulating ? "Flotte OxyONE" : "GPS RÃ©el"),
         backgroundColor: _isSimulating ? Colors.orange[800] : Colors.blueAccent,
         actions: [
           TextButton.icon(
@@ -495,7 +485,7 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             ),
             icon: const Icon(Icons.play_circle_fill, size: 20),
-            label: const Text("Vidéos Démo", style: TextStyle(fontWeight: FontWeight.bold)),
+            label: const Text("VidÃ©os DÃ©mo", style: TextStyle(fontWeight: FontWeight.bold)),
             onPressed: _showVideosDialog,
           ),
           const SizedBox(width: 8),
