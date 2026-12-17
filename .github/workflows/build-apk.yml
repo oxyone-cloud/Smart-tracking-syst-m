@@ -22,6 +22,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+              flutter-version: '3.29.3'
 
       - name: Check Dart and Flutter versions
         run: |
@@ -39,3 +40,4 @@ jobs:
         with:
           name: smart-tracking-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
+
