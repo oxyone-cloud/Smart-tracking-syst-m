@@ -24,13 +24,10 @@ jobs:
           channel: 'stable'
           flutter-version: '3.29.3'
 
-      - name: Check Dart and Flutter versions
-        run: |
-          flutter --version
-          dart --version
-
       - name: Install dependencies
-        run: flutter pub get
+        run: |
+          flutter pub get
+          flutter pub deps
 
       - name: Build debug APK
         run: flutter build apk --debug --target-platform android-arm64
