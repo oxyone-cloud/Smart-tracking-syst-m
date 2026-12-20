@@ -70,6 +70,7 @@ class RealtimeTrackingMap extends StatefulWidget {
 }
 
 class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
+  bool _mapReady = false;
   final List<TruckLocation> _trucks = [
     TruckLocation(
       id: "camion_01_centre",
@@ -124,8 +125,11 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
   @override
   void initState() {
     super.initState();
-    _fetchSupermarkets();
-    _startTrackingOrSimulation();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _fetchSupermarkets();
+      _startTrackingOrSimulation();
+    });
   }
 
   Future<void> _fetchSupermarkets() async {
@@ -167,185 +171,73 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
     }
   }
 
-  void _startTrackingOrSimulation() {
+  Future<void> _startTrackingOrSimulation() async {
+    await _positionStream?.cancel();
+    _positionStream = null;
+
     if (_isSimulating) {
-      _positionStream?.cancel();
-      _trucks[0].name = "Camion 01 (Centre-ville)";
-      _startSimulation();
-      _start10SecondPopupTimer();
-    } else {
-      _simulationTimer?.cancel();
-      _popupTimer?.cancel();
-      _trucks[0].name = "Votre position";
-      _initLocationTracking();
+      return;
     }
-  }
 
-  void _start10SecondPopupTimer() {
-    _popupTimer?.cancel();
-    _dialogShown = false;
-    _popupTimer = Timer(const Duration(seconds: 10), () {
-      if (mounted && _isSimulating && !_dialogShown) {
-        _showPremiumDialog();
+    try {
+      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        debugPrint("GPS désactivé, conservation du mode simulation.");
+        return;
       }
-    });
-  }
 
-  void _showPremiumDialog() {
-    _dialogShown = true;
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-          title: const Row(
-            children: [
-              Icon(Icons.workspace_premium, color: Colors.amber, size: 28),
-              SizedBox(width: 10),
-              Text(
-                "Version Premium OxyONE",
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-              ),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                "L'application est actuellement sous la version Premium.",
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                "Pour plus de dÃ©tails, d'informations ou pour l'activation des fonctionnalitÃ©s avancÃ©es de la chaÃ®ne du froid, veuillez contacter :",
-                style: TextStyle(fontSize: 13, color: Colors.black.withOpacity(0.7)),
-              ),
-              const SizedBox(height: 12),
-              const SelectableText(
-                " Benhamamouch Othman (Alias oxyone)\n TÃ©lÃ©phone : +213 782 09 02 81",
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF1A365D),
-                ),
-              ),
-            ],
-          ),
-          actions: [
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF1A365D),
-                foregroundColor: Colors.white,
-              ),
-              child: const Text("Fermer"),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
-        );
-      },
-    );
-  }
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
 
-  void _showVideosDialog() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-          title: const Row(
-            children: [
-              Icon(Icons.ondemand_video, color: Colors.redAccent, size: 28),
-              SizedBox(width: 10),
-              Text("VidÃ©os DÃ©mo OxyONE", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-            ],
-          ),
-          content: SizedBox(
-            width: double.maxFinite,
-            child: ListView.separated(
-              shrinkWrap: true,
-              itemCount: _demoVideos.length,
-              separatorBuilder: (context, index) => const Divider(),
-              itemBuilder: (context, index) {
-                final video = _demoVideos[index];
-                return ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: Colors.red[50],
-                    child: Icon(video.icon, color: Colors.redAccent),
-                  ),
-                  title: Text(video.title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                  subtitle: Text(video.description, style: const TextStyle(fontSize: 12)),
-                  trailing: const Icon(Icons.play_circle_fill, color: Colors.redAccent, size: 30),
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Lien vidéo : ' + (video.url).toString())));
-                  },
-                );
-              },
-            ),
-          ),
-          actions: [
-            TextButton(
-              child: const Text("Fermer"),
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-          ],
-        );
-      },
-    );
-  }
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        debugPrint("Permission GPS refusée, conservation du mode simulation.");
+        return;
+      }
 
-  void _startSimulation() {
-    for (var truck in _trucks) {
-      _saveToFirestore(truck.id, truck.position.latitude, truck.position.longitude, isSimulated: true);
-    }
+      const locationSettings = LocationSettings(
+        accuracy: LocationAccuracy.high,
+        distanceFilter: 10,
+      );
 
-    _simulationTimer = Timer.periodic(const Duration(seconds: 3), (timer) {
-      if (mounted) {
-        setState(() {
-          for (var truck in _trucks) {
-            double newLat = truck.position.latitude + (_random.nextDouble() - 0.5) * 0.0015;
-            double newLng = truck.position.longitude + (_random.nextDouble() - 0.5) * 0.0015;
-            truck.position = LatLng(newLat, newLng);
+      _positionStream = Geolocator.getPositionStream(
+        locationSettings: locationSettings,
+      ).listen(
+        (Position position) {
+          if (_isSimulating || !mounted) return;
+          final realPos = LatLng(position.latitude, position.longitude);
+          setState(() {
+            _trucks[0].position = realPos;
+            _trucks[0].name = "Votre position";
+          });
 
-            _saveToFirestore(truck.id, newLat, newLng, isSimulated: true);
+          if (_mapReady) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (!mounted || !_mapReady) return;
+              try {
+                _mapController.move(realPos, _mapController.camera.zoom);
+              } catch (e) {
+                debugPrint("Map move ignoré: $e");
+              }
+            });
           }
-        });
-      }
-    });
-  }
 
-  Future<void> _initLocationTracking() async {
-    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) return;
-
-    LocationPermission permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-      if (permission == LocationPermission.denied) return;
+          _saveToFirestore(
+            _trucks[0].id,
+            position.latitude,
+            position.longitude,
+            isSimulated: false,
+          );
+        },
+        onError: (Object error, StackTrace stackTrace) {
+          debugPrint("Erreur stream GPS: $error");
+        },
+      );
+    } catch (e) {
+      debugPrint("Erreur initialisation GPS: $e");
     }
-    if (permission == LocationPermission.deniedForever) return;
-
-    const locationSettings = LocationSettings(
-      accuracy: LocationAccuracy.high,
-      distanceFilter: 5,
-    );
-
-    _positionStream = Geolocator.getPositionStream(
-      locationSettings: locationSettings,
-    ).listen((Position position) {
-      if (!_isSimulating && mounted) {
-        final realPos = LatLng(position.latitude, position.longitude);
-        setState(() {
-          _trucks[0].position = realPos;
-          _trucks[0].name = "Votre position";
-        });
-        _mapController.move(realPos, _mapController.camera.zoom);
-        _saveToFirestore(_trucks[0].id, position.latitude, position.longitude, isSimulated: false);
-      }
-    });
   }
 
   Future<void> _saveToFirestore(String truckId, double lat, double lng, {required bool isSimulated}) async {
@@ -462,9 +354,27 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Fichier Excel (.xlsx) prêt (export navigateur indisponible sur Android).')));
     }
   }
+  void _showVideosDialog() {
+    if (!mounted) return;
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Vidéos de démonstration'),
+        content: const Text('Aucune vidéo locale configurée pour le moment.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Fermer'),
+          ),
+        ],
+      ),
+    );
+  }
+
 
   @override
   void dispose() {
+    unawaited(_positionStream?.cancel());
     _positionStream?.cancel();
     _simulationTimer?.cancel();
     _popupTimer?.cancel();
@@ -548,7 +458,8 @@ class _RealtimeTrackingMapState extends State<RealtimeTrackingMap> {
       body: FlutterMap(
         mapController: _mapController,
         options: MapOptions(
-          initialCenter: _trucks[0].position,
+            onMapReady: () { if (mounted) setState(() => _mapReady = true); },
+            initialCenter: _trucks[0].position,
           initialZoom: 13.0,
         ),
         children: [
