@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "149848780497",
+    "project_id": "studio-8743797555-41ff2",
+    "storage_bucket": "studio-8743797555-41ff2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:149848780497:android:bfd5e8aba39429f87cdff0",
+        "android_client_info": {
+          "package_name": "com.example.smart_tracking_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAprhhiO8I8h5IGh7QtbWTJVPDv62WEjOo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
