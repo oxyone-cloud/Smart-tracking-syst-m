@@ -1,12 +1,17 @@
-name: Build Debug APK
+name: Build Signed Release APK
 
 on:
   push:
     branches: [ main, master ]
+    tags:
+      - "v*"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build:
+  build-sign-release:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -15,14 +20,13 @@ jobs:
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
-          distribution: 'temurin'
-          java-version: '17'
+          distribution: temurin
+          java-version: "17"
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: 'stable'
-          flutter-version: '3.50.2'
+          channel: stable
 
       - name: Check Dart and Flutter versions
         run: |
@@ -32,11 +36,61 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build debug APK
-        run: flutter build apk --debug --target-platform android-arm64
+      - name: Build release APK
+        run: flutter build apk --release --target-platform android-arm64
 
-      - name: Upload debug APK artifact
+      - name: Decode keystore and sign APK (v2/v3)
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          echo "$KS_B64" | base64 -d > /tmp/release.jks
+
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -name apksigner | sort -V | tail -n 1)
+          ZIPALIGN=$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -name zipalign | sort -V | tail -n 1)
+
+          SRC_APK="build/app/outputs/flutter-apk/app-release.apk"
+          ALIGNED_APK="/tmp/app-aligned.apk"
+          SIGNED_APK="/tmp/app-release-signed.apk"
+
+          "$ZIPALIGN" -p -f 4 "$SRC_APK" "$ALIGNED_APK"
+          "$APKSIGNER" sign \
+            --ks /tmp/release.jks \
+            --ks-pass "pass:${STORE_PASS}" \
+            --ks-key-alias "${KEY_ALIAS}" \
+            --key-pass "pass:${KEY_PASS}" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$SIGNED_APK" \
+            "$ALIGNED_APK"
+
+          "$APKSIGNER" verify --print-certs "$SIGNED_APK" | grep -i "SHA-256"
+          cp "$SIGNED_APK" "$SRC_APK"
+          sha256sum "$SRC_APK" | awk '{print $1}' > "${SRC_APK}.sha256"
+          rm -f /tmp/release.jks "$ALIGNED_APK" "$SIGNED_APK"
+
+      - name: Upload signed APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: smart-tracking-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: smart-tracking-release-apk
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/app/outputs/flutter-apk/app-release.apk.sha256
+
+      - name: Publish release assets on v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="v1.0.0"
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          SHA="${APK}.sha256"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" "$APK" "$SHA" --prerelease --title "$TAG" --notes "Signed release APK (android-arm64)"
+          else
+            gh release upload "$TAG" "$APK" "$SHA" --clobber
+          fi
