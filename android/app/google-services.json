@@ -1,84 +1,187 @@
 {
   "project_info": {
-    "project_number": "69490426669",
-    "firebase_url": "https://digitalsense-5a6f2-default-rtdb.firebaseio.com",
-    "project_id": "digitalsense-5a6f2",
-    "storage_bucket": "digitalsense-5a6f2.firebasestorage.app"
+    "project_number": "983351313049",
+    "project_id": "cold-service-othman",
+    "storage_bucket": "cold-service-othman.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:69490426669:android:2735a9f8686580fb5749a4",
-        "android_client_info": {
-          "package_name": "cloud.oxyone.coldservice"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCfNM2ajTPdEJVSp1--pIARUocwYNFJugw"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:69490426669:android:0096e23a468139d15749a4",
-        "android_client_info": {
-          "package_name": "cloud.oxyone.gestionstockage"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCfNM2ajTPdEJVSp1--pIARUocwYNFJugw"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:69490426669:android:5ade4b13d23e45495749a4",
+        "mobilesdk_app_id": "1:983351313049:android:a2da06ad00e08574522e08",
         "android_client_info": {
           "package_name": "cloud.oxyone.ssciappbluetoth"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "983351313049-qftef3vq701q91sttqlssd9n1o584nd3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyCfNM2ajTPdEJVSp1--pIARUocwYNFJugw"
+          "current_key": "AIzaSyAn2FknQxeE5JyWmz3w4K0B-5-sAAd_oJs"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "983351313049-qftef3vq701q91sttqlssd9n1o584nd3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "983351313049-3h5a559b4g2a0a011qfcllhdqjsahilh.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.smartTrackingDigital"
+              }
+            }
+          ]
         }
       }
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:69490426669:android:8d247fac075074545749a4",
+        "mobilesdk_app_id": "1:983351313049:android:d14de2b2749dc5f2522e08",
         "android_client_info": {
-          "package_name": "com.example.ssciappbluetoth"
+          "package_name": "com.example.mon_app"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "983351313049-qftef3vq701q91sttqlssd9n1o584nd3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyCfNM2ajTPdEJVSp1--pIARUocwYNFJugw"
+          "current_key": "AIzaSyAn2FknQxeE5JyWmz3w4K0B-5-sAAd_oJs"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "983351313049-qftef3vq701q91sttqlssd9n1o584nd3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "983351313049-3h5a559b4g2a0a011qfcllhdqjsahilh.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.smartTrackingDigital"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:983351313049:android:02458efed38ce42a522e08",
+        "android_client_info": {
+          "package_name": "com.example.smart_tracking_digital"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "983351313049-qftef3vq701q91sttqlssd9n1o584nd3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn2FknQxeE5JyWmz3w4K0B-5-sAAd_oJs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "983351313049-qftef3vq701q91sttqlssd9n1o584nd3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "983351313049-3h5a559b4g2a0a011qfcllhdqjsahilh.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.smartTrackingDigital"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:983351313049:android:034c84136fbe0a56522e08",
+        "android_client_info": {
+          "package_name": "com.example.ssciappbluetoth"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "983351313049-qftef3vq701q91sttqlssd9n1o584nd3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn2FknQxeE5JyWmz3w4K0B-5-sAAd_oJs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "983351313049-qftef3vq701q91sttqlssd9n1o584nd3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "983351313049-3h5a559b4g2a0a011qfcllhdqjsahilh.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.smartTrackingDigital"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:983351313049:android:7769eb289b9ea856522e08",
+        "android_client_info": {
+          "package_name": "service.cold"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "983351313049-qftef3vq701q91sttqlssd9n1o584nd3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn2FknQxeE5JyWmz3w4K0B-5-sAAd_oJs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "983351313049-qftef3vq701q91sttqlssd9n1o584nd3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "983351313049-3h5a559b4g2a0a011qfcllhdqjsahilh.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.smartTrackingDigital"
+              }
+            }
+          ]
         }
       }
     }
