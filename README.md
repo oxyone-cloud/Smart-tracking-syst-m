@@ -28,7 +28,11 @@ Système de géolocalisation et de télémétrie intelligente haute précision p
   <img src="https://www.codehype.ai/badges/oxyone.svg?variant=find-us&v=20" alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async" style="display:inline-block;border:0;width:100%;max-width:180px;height:auto;max-height:65px;" />
 </a>
 ---
+## Support & Portal
 
+[![OxyONE Portal](https://img.shields.io/badge/OxyONE-Portal-0078D4?style=flat-square&logo=google-cloud&logoColor=white)](https://oxyone-portal.web.app)
+
+For access, updates, and developer contact regarding Android builds, visit [https://oxyone-portal.web.app](https://oxyone-portal.web.app).
 ## 🛠️ Installation & Démarrage
 
 1. **Cloner le dépôt :**
