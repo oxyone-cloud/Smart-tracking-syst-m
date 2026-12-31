@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.png" width="640" alt="Smart Tracking Digital" />
+  <img src="./Gemini_Generated_Image_c0fdaa33ae3945ea.jpeg" width="640" alt="Smart Tracking Digital" />
 </p>
 <p align="center">
   <a href="https://orcid.org/0009-0000-1250-8205">
