@@ -1,7 +1,6 @@
 <p align="center">
   <img src="./assets/banner.png" width="640" alt="Smart Tracking Digital" />
 </p>
-
 <p align="center">
   <a href="https://orcid.org/0009-0000-1250-8205">
     <img src="https://img.shields.io/badge/ORCID-0009--0000--1250--8205-A6CE39?style=flat&logo=orcid&logoColor=white" alt="ORCID" />
